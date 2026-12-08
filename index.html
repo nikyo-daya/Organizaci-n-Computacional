@@ -158,8 +158,8 @@ sub,sup{font-size:.75em;font-weight:700}sup{top:-.55em;color:var(--link)}sub{bot
  <div class="card">
   <h2>1 · Define tu función <small>tabla, ecuación o listas de términos: todo se sincroniza</small></h2>
   <div class="ctl">
-   <label>Variables<select id="n"><option>2<option selected>3<option>4<option>5<option>6</select></label>
-   <label>Nombres<select id="nm"><option value="abc">A B C D…<option value="xyz">…W X Y Z</select></label>
+   <label>Variables<input id="n" type="number" min="2" max="10" value="3" style="width:64px"></label>
+   <label>Nombres (escribe tus letras: ABCDFG, XYZ…)<input id="nm" value="ABC" size="14" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="characters" placeholder="ABC"></label>
    <button class="b alt" id="bz">Todo 0</button><button class="b alt" id="bo">Todo 1</button><button class="b alt" id="br">Aleatoria</button>
   </div>
   <div class="eqrow">
@@ -220,9 +220,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ===== estado ===== */
 const SUB='₀₁₂₃₄₅₆₇₈₉ₙₘ₊₋',SUBT='0123456789nm+−',SUP='⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁺⁻ᵏᵐ',SUPT='0123456789n+−km';
 const ss=t=>t.replace(new RegExp('['+SUB+']+','g'),m=>'<sub>'+[...m].map(c=>SUBT[SUB.indexOf(c)]).join('')+'</sub>').replace(new RegExp('['+SUP+']+','g'),m=>'<sup>'+[...m].map(c=>SUPT[SUP.indexOf(c)]).join('')+'</sup>');
-let from=null,curDay=1,n=3,nm='abc',outs=Array(8).fill(0),form='sop',inp=[0,0,0],timer=null;
+let from=null,curDay=1,n=3,NM=['A','B','C'],outs=Array(8).fill(0),form='sop',inp=[0,0,0],timer=null;
 const rows=()=>1<<n,bits=(i,k=n)=>i.toString(2).padStart(k,'0'),idx=v=>outs.map((o,i)=>o===v?i:-1).filter(i=>i>=0);
-const V=()=>nm=='abc'?'ABCDEF'.slice(0,n).split(''):'UVWXYZ'.slice(6-n).split('');
+const ALF='ABCDEFGHIJKLMNOPQRSTUVWXYZ',MAXN=10;let typing=false;
+function fixNm(){NM=NM.slice(0,n);for(const c of ALF){if(NM.length>=n)break;if(!NM.includes(c))NM.push(c)}}
+function syncNm(){if(!typing)$('#nm').value=NM.join('')}
+function setNames(a){NM=a;n=a.length;inp=Array(n).fill(0);outs=Array(rows()).fill(0);$('#n').value=n;syncNm()}
+const V=()=>NM.slice(0,n);
 const lit=l=>V()[l.k]+(l.neg?"'":'');
 function msg(t,ok){const m=$('#msg');m.textContent=t;m.className='msg'+(ok?' ok':'')}
 /* ===== parser de ecuaciones ===== */
@@ -289,10 +293,18 @@ function steps(mode){
  return h+`<details open><summary>Paso ${s+1} · Resultado</summary><p class="eq">F = ${R.expr}</p><p class="note">${R.terms.length} término(s), ${lc} literales. <span class="${okv?'ok':'no'}">${okv?'✓ Verificado contra todas las filas de la tabla':'✗ No coincide con la tabla'}</span></p></details>`}
 function drawRes(){$$('.fsg button').forEach(b=>b.classList.toggle('on',b.dataset.f==form));$('#st').innerHTML=steps(form);if(!$('#t5').hidden)drawK()}
 function upd(){drawTable();$('#im').value=idx(1).join(',');$('#id').value=idx(2).join(',');$('#iM').value=idx(0).join(',');drawRes();if(!$('#t2').hidden)drawCircuit()}
-function setN(v,keep){n=v;$('#n').value=v;if(!keep)outs=Array(rows()).fill(0);inp=Array(n).fill(0);upd()}
+function setN(v,keep){n=Math.min(MAXN,Math.max(2,Math.round(v)||2));$('#n').value=n;fixNm();syncNm();if(!keep)outs=Array(rows()).fill(0);inp=Array(n).fill(0);upd()}
 const lst=s=>{const o=new Set;s.split(/[,\s;]+/).filter(Boolean).forEach(t=>{const m=t.match(/^(\d+)-(\d+)$/);if(m)for(let i=+m[1];i<=+m[2];i++)o.add(i);else if(/^\d+$/.test(t))o.add(+t)});return[...o].filter(i=>i<rows())};
-function applyExpr(src){try{const f=parse(src,V());outs=Array.from({length:rows()},(_,i)=>f([...bits(i)].map(Number))?1:0);msg('Tabla generada desde la ecuación ✓',1);upd();return true}catch(e){msg(e.message);return false}}
-$('#n').onchange=e=>setN(+e.target.value);$('#nm').onchange=e=>{nm=e.target.value;upd()};
+function applyExpr(src){try{
+ const found=[...new Set(nw(src).toUpperCase().replace(/[^A-Z]/g,'').split(''))].sort();
+ if(found.some(c=>!V().includes(c))){if(found.length>MAXN)throw Error('Demasiadas variables ('+found.length+'). El máximo es '+MAXN+'.');setNames(found.length<2?[...found,...ALF].filter((c,i,a)=>a.indexOf(c)==i).slice(0,2):found)}
+ const f=parse(src,V());outs=Array.from({length:rows()},(_,i)=>f([...bits(i)].map(Number))?1:0);msg('Tabla generada desde la ecuación ✓  Variables: '+V().join(', '),1);upd();return true}catch(e){msg(e.message);return false}}
+$('#n').onchange=e=>setN(+e.target.value);
+$('#nm').oninput=e=>{let c=[...new Set(e.target.value.toUpperCase().replace(/[^A-Z]/g,'').split(''))];
+ if(c.length<2){msg('Escribe al menos 2 letras distintas (A–Z).');return}
+ if(c.length>MAXN){msg('Máximo '+MAXN+' variables; se usan las primeras '+MAXN+'.');c=c.slice(0,MAXN)}
+ typing=true;if(c.length==n){NM=c;msg('');upd()}else{setNames(c);msg('');upd()}typing=false};
+$('#nm').onchange=()=>syncNm();
 $('#bz').onclick=()=>{outs.fill(0);upd()};$('#bo').onclick=()=>{outs.fill(1);upd()};$('#br').onclick=()=>{outs=outs.map(()=>Math.random()<.5?1:0);upd()};
 $('#beq').onclick=()=>applyExpr($('#eq').value);$('#eq').onkeydown=e=>e.key=='Enter'&&applyExpr(e.target.value);
 $('#im').onchange=$('#id').onchange=()=>{const d=lst($('#id').value);outs=outs.map(()=>0);lst($('#im').value).forEach(i=>outs[i]=1);d.forEach(i=>outs[i]=2);upd()};
@@ -403,7 +415,7 @@ function gtab(g){const m=g[1],L=Array.from({length:m},(_,i)=>'ABCDEF'[i]),f=g[2]
   return'<tr>'+v.map(q=>`<td>${q}`).join('')+`<td class="${o==1?'v1':o=='X'?'vx':''}">${o}</tr>`}).join('')+'</table>'}
 let gi=0;
 $('#gal').innerHTML=GAL.map(c=>`<h3 class="cat">${c[0]}</h3><div class="gal">`+c[1].map(g=>{const i=gi++;return`<div class="card"><h2>${g[0]}</h2><code>${g[2]?'F = '+g[2]:'Σm('+g[3]+')'+(g[4].length?' + d('+g[4]+')':'')}</code><span class="note">${g[5]}</span>${gtab(g)}<div class="ctl"><button class="b" data-g="${i}" data-a="t1">Simplificar</button><button class="b alt" data-g="${i}" data-a="t5">Mapa K</button><button class="b alt" data-g="${i}" data-a="t2">Circuito</button></div></div>`}).join('')+'</div>').join('');
-$('#gal').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=FL[+b.dataset.g];nm='abc';$('#nm').value='abc';setN(Math.max(2,g[1]));
+$('#gal').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=FL[+b.dataset.g];NM=[...ALF];setN(Math.max(2,g[1]));
  if(g[2])applyExpr(g[2]);else{g[3].forEach(i=>outs[i]=1);g[4].forEach(i=>outs[i]=2);upd();msg('Función cargada',1)}$('#eq').value=g[2]||'';go(b.dataset.a);scrollTo(0,0)};
 function lab(){const a=$('#e1').value,b=$('#e2').value,L=[...new Set((nw(a)+nw(b)).toUpperCase().replace(/[^A-Z]/g,''))].sort(),o=$('#eqo');
  try{if(L.length>6)throw Error('Máximo 6 variables');const f=parse(a,L),g=parse(b,L);let all=1,h=`<table class="tt" style="margin-top:8px"><tr><th>${L.join('<th>')}<th>Expr 1<th>Expr 2<th>=</tr>`;
@@ -528,7 +540,7 @@ function showDay(d){curDay=d;ACTS.length=0;const D=DAYS[d-1],X=a=>ACTS.push(a)-1
  $('#dday').innerHTML=ss(h);$$('#dday [data-w]').forEach(e=>W[e.dataset.w](e));go('td');scrollTo(0,0)}
 function runAct(i){const a=ACTS[i];from=curDay;
  if(a[0]=='c'){go('t4');const r=a[2],k=[2,8,10,16].indexOf(r),id=k<0?4:k;if(k<0)$('#rc').value=r;$('#c'+id).value=a[1];convRun(id)}
- else if(a[0]=='s'){form=a[6]||'sop';nm='abc';$('#nm').value='abc';setN(a[1]);if(a[2])applyExpr(a[2]);else{a[3].forEach(j=>outs[j]=1);(a[4]||[]).forEach(j=>outs[j]=2);upd();msg('Función cargada',1)}$('#eq').value=a[2]||'';go(a[5])}
+ else if(a[0]=='s'){form=a[6]||'sop';NM=[...ALF];setN(a[1]);if(a[2])applyExpr(a[2]);else{a[3].forEach(j=>outs[j]=1);(a[4]||[]).forEach(j=>outs[j]=2);upd();msg('Función cargada',1)}$('#eq').value=a[2]||'';go(a[5])}
  else if(a[0]=='l'){go('t3');$('#e1').value=a[1];$('#e2').value=a[2];lab()}
  else go(a[1]);
  scrollTo(0,0)}
