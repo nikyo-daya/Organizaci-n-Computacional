@@ -221,6 +221,22 @@ body{--g1:#cfe0ff;--g2:#2f5fb3}body[data-th=ceniza]{--g1:#c3d2ee;--g2:#2a4f8f}bo
 .al.trl{margin-top:6px}.trl div small{color:var(--mocha)}
 .tt.tr tr td{background:transparent}.tt.tr tr td.v1{background:var(--hi)!important;font-weight:700}.tt.tr tr td.F{background:var(--soft)!important}.tt.tr tr td.F.v1{background:var(--link)!important;color:#fff}
 </style>
+<style id="d567">
+/* ===== añadido: días 5 a 7 y pestaña Simuladores ===== */
+.kk.on{background:var(--link);color:#fff}
+.lo{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.lo>div{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--soft);border-radius:10px;padding:6px 12px}
+.lo small{font:700 11px Verdana,sans-serif;color:var(--mocha)}
+.lp{display:inline-block;min-width:38px;text-align:center;padding:4px 10px;border-radius:10px;border:1px solid var(--latte);background:#fff;font:700 15px 'DM Mono',monospace;color:var(--mocha)}
+.lp.on{background:var(--link);border-color:var(--link);color:#fff}
+.lp.x{background:repeating-linear-gradient(45deg,#fff,#fff 3px,var(--hi) 3px,var(--hi) 6px);color:var(--esp)}
+#simbar{flex-wrap:wrap;gap:6px}#simbar button{border-radius:8px}
+.seg7{display:block;margin:8px auto;width:92px;height:auto}
+.sim-k td{min-width:34px}
+.sg16{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;margin:10px 0}
+.sg16>div{text-align:center;border:1px solid var(--latte);border-radius:10px;background:#ffffff80;padding:4px 2px;font:11px 'DM Mono',monospace}
+.sg16>div.bad{border-color:var(--bad);background:#fbe9e5}.sg16>div.dc{opacity:.7}.seg7.mini{width:40px;margin:2px auto}
+</style>
 </head>
 <body data-th="nieve">
 <button id="tgrip" class="tgrip" aria-label="Barra oculta de temas: toca 3 veces"></button>
@@ -230,8 +246,8 @@ body{--g1:#cfe0ff;--g2:#2f5fb3}body[data-th=ceniza]{--g1:#c3d2ee;--g2:#2a4f8f}bo
  <div class="banner"><span>logic is beautiful.</span><span>logic is beautiful.</span><span>logic is beautiful.</span><span>logic is beautiful.</span></div>
  <div class="mos"><figure style="background-image:var(--i-heaven)"><figcaption>heaven???</figcaption></figure><figure style="background-image:var(--i-heart)"><figcaption>innocent world</figcaption></figure><figure style="background-image:var(--i-wings)"><figcaption>angel wings</figcaption></figure><figure style="background-image:var(--i-statue)"><figcaption>fragile</figcaption></figure><figure style="background-image:var(--i-thorn)"><figcaption>everything</figcaption></figure><figure style="background-image:var(--i-dance)"><figcaption>for a reason</figcaption></figure></div>
  <div class="vw"><span>Ordenar el curso por:</span><div class="seg" id="vw"><button data-v="days" class="on">Día de clase</button><button data-v="tools">Herramienta</button></div></div>
- <nav id="dnav"><button data-d="1" class="on">Día 1 · Bases</button><button data-d="2">Día 2 · Códigos y complementos</button><button data-d="3">Día 3 · Lógica y Boole</button><button data-d="4">Día 4 · Karnaugh</button></nav>
- <nav id="nav" hidden><button data-t="t1" class="on">Simplificador</button><button data-t="t3">Galería y Lab</button><button data-t="t4">Conversor</button></nav>
+ <nav id="dnav"><button data-d="1" class="on">Día 1 · Bases</button><button data-d="2">Día 2 · Códigos y complementos</button><button data-d="3">Día 3 · Lógica y Boole</button><button data-d="4">Día 4 · Karnaugh</button><button data-d="5">Día 5 · Diseño combinacional</button><button data-d="6">Día 6 · MSI aritméticos y MUX</button><button data-d="7">Día 7 · Decodificadores y comparadores</button></nav>
+ <nav id="nav" hidden><button data-t="t1" class="on">Simplificador</button><button data-t="t3">Galería y Lab</button><button data-t="t4">Conversor</button><button data-t="t6">Simuladores</button></nav>
 </header>
 <main>
 <div id="strip" class="strip"><b></b></div>
@@ -308,6 +324,10 @@ body{--g1:#cfe0ff;--g2:#2f5fb3}body[data-th=ceniza]{--g1:#c3d2ee;--g2:#2a4f8f}bo
   <div class="card" id="asc"><h2>Texto a binario, ASCII y paridad <small>escribe una palabra y mira cada letra convertida; también funciona al revés</small></h2>
    <div class="ctl"><label class="grow">Texto<input id="at" value="USAC 0964" autocomplete="off" spellcheck="false"></label><label>Paridad<select id="ap"><option value="n">Sin paridad</option><option value="pm" selected>Par (bit al inicio)</option><option value="im">Impar (bit al inicio)</option><option value="pl">Par (bit al final)</option><option value="il">Impar (bit al final)</option></select></label><label>Separador<select id="as"><option value=" ">Espacio</option><option value="">Pegado</option></select></label></div>
    <div class="ascg"><div id="ao"></div><div id="ar"></div></div></div>
+</section>
+<section id="t6" class="pane" hidden>
+ <div class="card"><h2>Simuladores <small>Días 5, 6 y 7 · cambia las entradas y mira las salidas al instante</small></h2>
+  <div class="seg" id="simbar"></div><div id="simbox"></div></div>
 </section>
 </main>
 <div id="svm" class="mdl" hidden><div class="card mbox"><div class="mh"><div class="svh"><b>Tablas guardadas</b><small>tus tablas de verdad, guardadas en este navegador</small></div><button class="b alt" id="svx" type="button">Cerrar</button></div>
@@ -873,6 +893,218 @@ function drawTr(){if(!SYMB)return;const Vs=V(),A=$('#trA'),Bx=$('#trB');if(!A)re
  catch(e){A.innerHTML='';Bx.innerHTML=''}}
 {const d0=drawRes;drawRes=function(){d0();drawTr()}}
 drawTr();
+</script>
+<script>
+/* ===== añadido: Días 5, 6 y 7 + pestaña Simuladores ===== */
+(()=>{
+const bt=(v,k)=>v.toString(2).padStart(k,'0'),
+ lp=(v,x,inv)=>`<span class="lp${x?' x':(inv?!v:v)?' on':''}">${x?'X':v}</span>`,
+ oc=(a,inv)=>'<div class="lo">'+a.map(([l,v,x])=>`<div><small>${l}</small>${lp(v,x,inv)}</div>`).join('')+'</div>',
+ rw=a=>'<div class="al">'+a.map(t=>`<div>${t}</div>`).join('')+'</div>',
+ ok=(c,t)=>`<p class="${c?'ok':'no'}">${t}</p>`,
+ bb=k=>[k,'b'],
+ SIM={},ORD=[];
+const def=(id,n,o)=>{SIM[id]={n,...o};ORD.push(id)};
+
+/* ---------- Día 5 ---------- */
+def('bcdx3','D5 · BCD → Exceso-3',{t:'Convertidor BCD a Exceso-3',d:'Día 5',h:'Mueve los interruptores A (MSB) a D (LSB) y observa las 4 salidas w x y z. Los códigos 1010 a 1111 no existen en BCD: son Don′t Care (X).',in:[bb('A'),bb('B'),bb('C'),bb('D')],
+ f:s=>{const{A,B,C,D}=s,n=A*8+B*4+C*2+D,T=C|D,w=A|(B&T),x=((B^1)&T)|(B&(T^1)),y=(C^D)^1,z=D^1,X=n>9,e=bt(n+3,4),o=''+w+x+y+z;
+  return oc([['w',w,X],['x',x,X],['y',y,X],['z',z,X]])+rw([`Entrada BCD (ABCD) = ${bt(n,4)}  (${n})`,X?'Código inválido en BCD: es un estado <b>Don′t Care</b>; el diseño no lo define.':`Exceso-3 esperado = ${e}  (${n} + 3 = ${n+3})`,`Compuerta compartida: T = C + D = ${T}`,`w = A + B·T = ${w} · x = B′T + BT′ = ${x} · y = (C⊕D)′ = ${y} · z = D′ = ${z}`])+(X?'':ok(o==e,`El circuito entrega ${o} ${o==e?'✓ coincide':'✗ no coincide'}`))}});
+
+const ON1=[1,7,11,13,14,15],DX=[3,5,6,9,10,12],G=[0,1,3,2],cv=m=>ON1.includes(m)?1:DX.includes(m)?'X':0;
+def('alarma','D5 · Alarma 4 sensores',{t:'Alarma de 4 sensores con Don′t Care',d:'Día 5',h:'Activa los sensores A, B, C, D. F = 1 con 3 o 4 detectores (y por falla crítica del sensor D); con exactamente 2 detectores es X. El mapa K marca la celda actual.',in:[bb('A'),bb('B'),bb('C'),bb('D')],
+ f:s=>{const n=s.A*8+s.B*4+s.C*2+s.D,F=s.D|(s.A&s.B);let t='<table class="tt mini sim-k"><tr><th>AB \\ CD<th>00<th>01<th>11<th>10</tr>';
+  G.forEach(r=>{t+=`<tr><th>${bt(r,2)}`;G.forEach(c=>{const m=r*4+c;t+=`<td${m==n?' class="v1" style="outline:2px solid var(--link)"':''}>${cv(m)}<sub>${m}</sub>`});t+='</tr>'});
+  return oc([['F',F]])+rw([`Combinación ABCD = ${bt(n,4)} (m${n}) · especificación: ${cv(n)==='X'?'X (Don′t Care)':cv(n)}`,`Lazo 1 (octeto, D = 1): ${s.D?'activo':'inactivo'} · Lazo 2 (cuarteto, AB = 11): ${s.A&s.B?'activo':'inactivo'}`,`F = D + A·B  (solo 1 AND y 1 OR)`])+t+'</table><p class="note">Sin los Don′t Care, F necesitaría 4 términos y 12 literales.</p>'}});
+
+def('comp2','D5 · Comparador 2 bits',{t:'Comparador de magnitud de 2 bits',d:'Día 5',h:'Elige A = A₁A₀ y B = B₁B₀ (0 a 3). Se reutiliza x₁ = (A₁⊕B₁)′ entre las tres salidas.',in:[['A','n',0,3,2,'A (0 a 3)'],['B','n',0,3,1,'B (0 a 3)']],
+ f:s=>{const a1=s.A>>1,a0=s.A&1,b1=s.B>>1,b0=s.B&1,x1=(a1^b1)^1,x0=(a0^b0)^1,eq=x1&x0,gt=(a1&(b1^1))|(x1&a0&(b0^1)),lt=((a1^1)&b1)|(x1&(a0^1)&b0);
+  return oc([['A = B',eq],['A > B',gt],['A < B',lt]])+rw([`A = ${bt(s.A,2)} · B = ${bt(s.B,2)}`,`x₁ = ${x1} · x₀ = ${x0}`,`(A=B) = x₁·x₀ = ${eq}`,`(A>B) = A₁B₁′ + x₁A₀B₀′ = ${gt}`,`(A<B) = A₁′B₁ + x₁A₀′B₀ = ${lt}`,`Alternativa con 1 NOR: (A<B) = [(A=B)+(A>B)]′ = ${(eq|gt)^1}`])+ok(eq+gt+lt==1,'Exactamente una salida vale 1 ✓ (exclusión mutua)')}});
+
+def('fanin','D5 · Fan-in y retardo',{t:'Fan-in y ruta crítica',d:'Día 5',h:'Una compuerta de n entradas se arma como árbol si el fan-in disponible es menor: cada nivel extra suma un t_pd a la ruta crítica.',
+ in:[['N','n',2,64,5,'Entradas necesarias'],['K','s',[[2,'2'],[3,'3'],[4,'4'],[8,'8']],2,'Fan-in disponible'],['T','n',1,50,4,'t_pd por nivel (ns)']],
+ f:s=>{const k=+s.K;let m=s.N,lv=0,g=0;while(m>1){const c=Math.ceil(m/k);g+=c;m=c;lv++}
+  return oc([['Niveles',lv],['Compuertas',g],['Retardo (ns)',lv*s.T]]).replace(/lp on/g,'lp')+rw([`${s.N} entradas con compuertas de ${k}: ${g} compuertas en ${lv} nivel(es).`,`Retardo del árbol = ${lv} × ${s.T} ns = ${lv*s.T} ns`,`Una red AND-OR / NAND-NAND ideal tiene 2 niveles = ${2*s.T} ns; con este árbol la ruta crítica sube a ${(lv+1)*s.T} ns (árbol + 1 nivel)`])+(s.N>k?'<p class="note">Fan-in insuficiente: se agregan niveles y baja la frecuencia máxima.</p>':'<p class="note ok">Cabe en una sola compuerta.</p>')}});
+
+/* ---------- Día 6 ---------- */
+def('fa','D6 · Medio y completo',{t:'Medio sumador y sumador completo',d:'Día 6',h:'Con Cin = 0 el bloque se comporta como medio sumador. El FA son 2 HA y una OR; S es paridad impar y Cout es mayoría.',in:[bb('A'),bb('B'),['Ci','b']],
+ f:s=>{const{A,B}=s,c=s.Ci,s1=A^B,c1=A&B,S=s1^c,c2=c&s1,co=c1|c2,t=A+B+c;
+  return oc([['S',S],['Cout',co]])+rw([`HA₁: S₁ = A⊕B = ${s1} · C₁ = A·B = ${c1}`,`HA₂: S = S₁⊕Cin = ${S} · C₂ = Cin·S₁ = ${c2}`,`Cout = C₁ + C₂ = ${co}`,`Suma aritmética: ${A} + ${B} + ${c} = ${t} = ${bt(t,2)}₂`])+ok(true,`Cout S = ${co}${S} ✓ (S = 1 con cantidad impar de unos, Cout = 1 con mayoría)`)}});
+
+def('addsub','D6 · Sumador-restador',{t:'Sumador-restador paralelo de 4 bits',d:'Día 6',h:'Con M = 1 las XOR invierten B y C₀ = 1 (A − B = A + B′ + 1). V = C₄⊕C₃ detecta overflow. Se muestran también G y P del acarreo anticipado.',
+ in:[['A','n',-8,7,5,'A (−8 a 7)'],['B','n',-8,7,2,'B (−8 a 7)'],['M','s',[[0,'M = 0 (suma)'],[1,'M = 1 (resta)']],1,'Modo']],
+ f:s=>{const m=+s.M,a=s.A&15,b=s.B&15,bx=b^(m?15:0),cs=[m],S=[];let c=m;
+  for(let i=0;i<4;i++){const x=a>>i&1,y=bx>>i&1;S[i]=x^y^c;c=(x&y)|(c&(x^y));cs.push(c)}
+  const r=S.reduce((p,v,i)=>p|v<<i,0),val=r>7?r-16:r,V=cs[4]^cs[3],ex=m?s.A-s.B:s.A+s.B,g=i=>(a>>i&1)&(bx>>i&1),p=i=>(a>>i&1)^(bx>>i&1),
+   R=(l,f)=>`<tr><th>${l}`+[3,2,1,0].map(i=>`<td>${f(i)}`).join('')+'</tr>',
+   c2=g(1)|(p(1)&g(0))|(p(1)&p(0)&cs[0]);
+  return oc([['C₄',cs[4]],['V',V]])+`<table class="tt mini sim-k"><tr><th><th>bit 3<th>bit 2<th>bit 1<th>bit 0</tr>${R('A',i=>a>>i&1)}${R('B⊕M',i=>bx>>i&1)}${R('G = A·B′',g)}${R('P = A⊕B′',p)}${R('Acarreo C',i=>cs[i])}${R('S',i=>S[i])}</table>`+
+   rw([`C₀ = M = ${m} · C₃ = ${cs[3]} · C₄ = ${cs[4]}  →  V = C₄⊕C₃ = ${V}`,`Resultado = ${bt(r,4)}₂ = ${val}  (esperado ${s.A} ${m?'−':'+'} ${s.B} = ${ex})`,`CLA: C₂ = G₁ + P₁G₀ + P₁P₀C₀ = ${c2} (igual que en cascada: ${cs[2]})`,`Retardo del acarreo (4 bits): cascada = 8 niveles · CLA = 2 niveles`])+(V?'<p class="no">Overflow: el resultado real no cabe en [−8, +7] y el valor mostrado es incorrecto.</p>':'<p class="ok">Sin overflow'+(cs[4]?': el C₄ se descarta y el resultado es válido.':'.')+'</p>')}});
+
+def('mux','D6 · MUX y DEMUX',{t:'Multiplexor 4:1 y demultiplexor 1:4',d:'Día 6',h:'MUX: S₁S₀ eligen qué entrada llega a Y. DEMUX: la entrada D (usa I₀) se envía a la salida elegida; las demás quedan en 0.',
+ in:[bb('I0'),bb('I1'),bb('I2'),bb('I3'),bb('S1'),bb('S0'),['E','b',1],['M','s',[['m','MUX 4:1'],['d','DEMUX 1:4']],'m','Modo']],
+ f:s=>{const I=[s.I0,s.I1,s.I2,s.I3],k=s.S1*2+s.S0;
+  if(s.M=='d'){const Y=[0,1,2,3].map(i=>s.E&&i==k?s.I0:0);return oc(Y.map((v,i)=>['Y'+i,v]))+rw([`S₁S₀ = ${bt(k,2)} → buzón Y${k}`,`Y${k} = E·D_in = ${Y[k]} (los demás = 0)`,s.E?'':'E = 0: todas las salidas en 0'])}
+  const Y=s.E?I[k]:0;return oc([['Y',Y]])+rw([`S₁S₀ = ${bt(k,2)} → se elige I${k} = ${I[k]}`,s.E?`Y = I${k} = ${Y}`:'E = 0 (inactivo): Y = 0',`Y = E·(S₁′S₀′I₀ + S₁′S₀I₁ + S₁S₀′I₂ + S₁S₀I₃)`])}});
+
+def('muxsyn','D6 · Síntesis con MUX',{t:'Síntesis de funciones con un MUX 4:1',d:'Día 6',h:'Define F(A,B,C) alternando m₀…m₇ (por defecto Σm(1,2,6,7)). Con S₁ = A y S₀ = B, cada par de filas decide si I_k es 0, 1, C o C′, sin compuertas externas.',
+ in:[0,1,2,3,4,5,6,7].map(i=>['m'+i,'b',[0,1,1,0,0,0,1,1][i]]),
+ f:s=>{const m=i=>s['m'+i];let t='<table class="tt mini"><tr><th>AB<th>F (C=0)<th>F (C=1)<th>Entrada del MUX</tr>';
+  const I=[0,1,2,3].map(p=>{const a=m(2*p),b=m(2*p+1);return a==b?(a?'1 (Vcc)':'0 (GND)'):a?'C′':'C'});
+  I.forEach((v,p)=>t+=`<tr><td>${bt(p,2)}<td>${m(2*p)}<td>${m(2*p+1)}<td class="v1">I${p} = ${v}`);
+  const mm=[0,1,2,3,4,5,6,7].filter(i=>m(i));
+  return rw([`F = Σm(${mm.join(', ')||'—'})`,`Reglas: [0,0] → GND · [1,1] → Vcc · [0,1] → C · [1,0] → C′`,`0 compuertas AND/OR (solo 1 inversor si falta C′)`])+t+'</table>'}});
+
+/* ---------- Día 7 ---------- */
+def('dec','D7 · Decodificador 3:8',{t:'Decodificador 3:8 (74LS138) y sumador completo',d:'Día 7',h:'Salidas activas en BAJO. Se habilita con G1 = 1, G2A′ = 0 y G2B′ = 0. Conectando A, B, Cin a las entradas, S y Cout salen con NAND de las salidas correctas.',
+ in:[bb('A2'),bb('A1'),bb('A0'),['G1','b',1],bb('G2A'),bb('G2B')],
+ f:s=>{const n=s.A2*4+s.A1*2+s.A0,en=s.G1&&!s.G2A&&!s.G2B,Y=[0,1,2,3,4,5,6,7].map(i=>en&&i==n?0:1),S=(Y[1]&Y[2]&Y[4]&Y[7])^1,C=(Y[3]&Y[5]&Y[6]&Y[7])^1;
+  return oc(Y.map((v,i)=>['Y'+i+'′',v]),1)+rw([`Entrada A₂A₁A₀ = ${bt(n,3)} → ${en?`se activa Y${n}′ (nivel bajo)`:'deshabilitado: todas las salidas = 1'}`,`S = NAND(Y₁′,Y₂′,Y₄′,Y₇′) = Σm(1,2,4,7) = ${S}`,`Cout = NAND(Y₃′,Y₅′,Y₆′,Y₇′) = Σm(3,5,6,7) = ${C}`])+ok(!en||S==((s.A2+s.A1+s.A0)&1),'Con salidas activas en bajo, la suma de minitérminos se hace con NAND, no con OR.')}});
+
+const SEG=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'],
+ SP={a:[12,4,36,8],b:[54,14,8,40],c:[54,64,8,40],d:[12,106,36,8],e:[2,64,8,40],f:[2,14,8,40],g:[12,55,36,8]};
+def('seg7','D7 · BCD a 7 segmentos',{t:'Decodificador BCD a 7 segmentos (74LS47 / 74LS48)',d:'Día 7',h:'Entrada BCD DCBA. Prueba LT (prueba de lámparas), BI (apagado) y RBI con 0000 (supresión de ceros). 74LS47 = ánodo común (activo en bajo); 74LS48 = cátodo común (activo en alto).',
+ in:[bb('D'),bb('C'),bb('B'),bb('A'),['LT','b',1],['BI','b',1],['RBI','b',1],['T','s',[[48,'74LS48 · cátodo común'],[47,'74LS47 · ánodo común']],48,'Integrado']],
+ f:s=>{const n=s.D*8+s.C*4+s.B*2+s.A;let on,msg;
+  if(!s.LT){on='1111111';msg='LT = 0: prueba de lámparas, se encienden los 7 segmentos.'}else if(!s.BI){on='0000000';msg='BI = 0: display apagado (blanking).'}else if(n==0&&!s.RBI){on='0000000';msg='RBI = 0 con 0000: se suprime el cero a la izquierda.'}else if(n>9){on=null;msg='1010 a 1111 son Don′t Care: el diseño no define el dígito.'}else{on=SEG[n];msg=`Dígito ${n}`}
+  const L='abcdefg'.split(''),act=s.T==47?0:1,svg=`<svg class="seg7" viewBox="0 0 66 120">${L.map((l,i)=>{const[x,y,w,h]=SP[l];return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${on&&on[i]=='1'?'#e0463a':'var(--latte)'}" opacity="${on&&on[i]=='1'?1:.35}"/>`}).join('')}</svg>`;
+  return svg+'<div class="lo">'+L.map((l,i)=>{const lit=on&&on[i]=='1';return`<div><small>${l}</small><span class="lp${on?(lit?' on':''):' x'}">${on?(lit?act:act^1):'X'}</span></div>`}).join('')+'</div>'+rw([`BCD (DCBA) = ${bt(n,4)} · ${msg}`,s.T==47?'74LS47: los LED comparten Vcc; un segmento enciende con 0 en su pin.':'74LS48: los LED comparten GND; un segmento enciende con 1 en su pin.'])}});
+
+def('prio','D7 · Codificador con prioridad',{t:'Codificador de prioridad 4:2 con bit de validez',d:'Día 7',h:'I₃ tiene la mayor prioridad. Activa dos entradas a la vez y compara con un codificador simple (sin prioridad): este produce un código corrupto.',in:[bb('I3'),bb('I2'),bb('I1'),bb('I0')],
+ f:s=>{const V=s.I3|s.I2|s.I1|s.I0,Y1=s.I3|s.I2,Y0=s.I3|((s.I2^1)&s.I1),y0s=s.I3|s.I1,hi=s.I3?3:s.I2?2:s.I1?1:s.I0?0:null,n=s.I3+s.I2+s.I1+s.I0;
+  return oc([['V',V],['Y₁',Y1],['Y₀',Y0]])+rw([V?`Prevalece I${hi} → Y₁Y₀ = ${Y1}${Y0}`:'Ninguna entrada activa: V = 0 (Y₁Y₀ no son válidos)',`Y₁ = I₃ + I₂ = ${Y1} · Y₀ = I₃ + I₂′I₁ = ${Y0} · V = I₃+I₂+I₁+I₀ = ${V}`,`Codificador simple: Y₁Y₀ = ${Y1}${y0s}`])+(n>1&&y0s!=Y0?`<p class="no">Con varias entradas el codificador simple entrega ${Y1}${y0s} (código corrupto); el de prioridad entrega ${Y1}${Y0}.</p>`:'<p class="note">Activa dos entradas, por ejemplo I₂ e I₁, para ver la diferencia.</p>')}});
+
+def('cmp85','D7 · Comparador 74LS85',{t:'Comparador 74LS85 en cascada (8 bits)',d:'Día 7',h:'El nibble bajo recibe (=)in = 1, (>)in = 0, (<)in = 0 y envía su resultado al nibble alto. Cambia la conexión para ver qué pasa si queda mal cableada.',
+ in:[['A','n',0,255,92,'A (0 a 255)'],['B','n',0,255,90,'B (0 a 255)'],['K','s',[[1,'Correcta: (=)in = 1, (>)in = 0, (<)in = 0'],[0,'Mal conectada: las tres en 0']],1,'Cascada del nibble bajo']],
+ f:s=>{const st=(a,b,e,g,l)=>a>b?[0,1,0]:a<b?[0,0,1]:[e,g,l],ah=s.A>>4,bh=s.B>>4,al=s.A&15,bl=s.B&15,lo=st(al,bl,+s.K,0,0),hi=st(ah,bh,...lo),real=s.A==s.B?[1,0,0]:s.A>s.B?[0,1,0]:[0,0,1],o=r=>oc([['A = B',r[0]],['A > B',r[1]],['A < B',r[2]]]);
+  return `<b>74LS85 #1 · nibble bajo</b> (${bt(al,4)} vs ${bt(bl,4)})`+o(lo)+`<b>74LS85 #2 · nibble alto</b> (${bt(ah,4)} vs ${bt(bh,4)}) · usa como cascada la salida del #1`+o(hi)+
+   rw([`A = ${bt(s.A,8)} (${s.A}) · B = ${bt(s.B,8)} (${s.B})`,ah==bh?'Los 4 bits altos son iguales: decide el desempate del nibble bajo.':'Los 4 bits altos difieren: decide el nibble alto y se ignora la cascada.'])+ok(hi.join()==real.join(),hi.join()==real.join()?'Resultado final correcto ✓':'Resultado incorrecto: las entradas de cascada del nibble bajo deben ser 1, 0, 0.')}});
+
+const EQD={a:"B + D + AC + A'C'",b:"C' + AB + A'B'",c:"A + C + B'",d:"D + BA' + BC' + A'C' + ACB'",e:"BA' + A'C'",f:"D + CA' + CB' + A'B'",g:"D + BA' + BC' + CB'"},LS='abcdefg'.split('');
+const sv=(on,cl)=>`<svg class="seg7 ${cl||''}" viewBox="0 0 66 120">${LS.map((l,i)=>{const[x,y,w,h]=SP[l];return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${on[i]?'#e0463a':'var(--latte)'}" opacity="${on[i]?1:.35}"/>`}).join('')}</svg>`;
+def('seg7eq','D7 · 7 segmentos con mis ecuaciones',{t:'BCD a 7 segmentos: escribe tus propias ecuaciones',d:'Día 7',
+ h:'Escribe una ecuación por segmento (activo en alto) con tus propias variables: define arriba cuántas son, qué letra es cada una y en qué orden (la primera es la MSB). El código de entrada se lee como número binario y se compara en vivo con la tabla del 74LS48 para los valores 0 a 9; del 10 en adelante son Don′t Care. Admite A\', A·B, A+B, ⊕, NAND, NOR, XOR, XNOR y paréntesis.',
+ in:[['V','t','DCBA','Variables de entrada, de la MSB (izquierda) a la LSB (derecha): cualquier letra, de 1 a 6'],['N','n',0,63,8,'Código a mostrar (decimal)'],['x','a',[['Cargar ejemplo mínimo','ex'],['Limpiar (todas en 0)','cl']]],...LS.map(l=>['e'+l,'t',EQD[l],'Segmento '+l+' ='])],
+ act:(s,k)=>{if(k=='ex')s.V='DCBA';LS.forEach(l=>s['e'+l]=k=='ex'?EQD[l]:'0')},
+ f:s=>{const Vs=[...new Set(s.V.toUpperCase().replace(/[^A-Z]/g,''))].slice(0,6),n=Vs.length;
+  if(!n)return'<p class="no">Escribe al menos una variable de entrada (por ejemplo DCBA).</p>';
+  const M=1<<n,fn={},er={};
+  LS.forEach(l=>{try{if(!s['e'+l].trim())throw Error('ecuación vacía');fn[l]=parse(s['e'+l].toUpperCase(),Vs)}catch(x){fn[l]=null;er[l]=x.message}});
+  const val=(l,c)=>fn[l]?fn[l](Vs.map((_,i)=>c>>(n-1-i)&1))&1:0,row=c=>LS.map(l=>val(l,c)),bad={};
+  LS.forEach(l=>{bad[l]=[];for(let c=0;c<Math.min(M,10);c++)if(val(l,c)!=+SEG[c][LS.indexOf(l)])bad[l].push(c)});
+  const cu=Math.min(s.N,M-1),cur=row(cu),badD=d=>d<10&&LS.some(l=>bad[l].includes(d)),allOk=LS.every(l=>fn[l]&&!bad[l].length),lit=e=>e.toUpperCase().split('').filter(c=>Vs.includes(c)).length;
+  return `<p class="note">Variables: <b>${Vs.join(' · ')}</b> (${Vs[0]} = MSB${n>1?', '+Vs[n-1]+' = LSB':''}) · ${M} combinaciones. ${n<4?`Con ${n} variable(s) solo existen los dígitos 0 a ${M-1}.`:n>4?'Los códigos del 10 en adelante son Don′t Care.':'Los códigos 10 a 15 son Don′t Care.'}</p>`+
+   `<div style="text-align:center">${sv(cur)}<small>Entrada ${Vs.map((v,i)=>v+'='+(cu>>(n-1-i)&1)).join(' ')} · ${cu>9?'Don′t Care: así responde tu circuito':'dígito '+cu}</small></div>`+
+   '<div class="lo">'+LS.map((l,i)=>`<div><small>${l}</small>${lp(cur[i])}</div>`).join('')+'</div>'+
+   rw(LS.map(l=>er[l]?`<span class="no">${l}: error de sintaxis (${er[l]})</span>`:`${l} = ${s['e'+l]} · ${lit(s['e'+l])} literales · `+(bad[l].length?`<span class="no">✗ difiere de la tabla en: ${bad[l].join(', ')}</span>`:`<span class="ok">✓ correcta para 0 a ${Math.min(M,10)-1}</span>`)))+
+   '<div class="sg16">'+[...Array(M).keys()].map(d=>`<div class="${badD(d)?'bad':d>9?'dc':''}"${d==cu?' style="outline:2px solid var(--link)"':''}>${sv(row(d),'mini')}${d}${d>9?' (X)':''}<br><small>${bt(d,n)}</small></div>`).join('')+'</div>'+
+   ok(allOk,allOk?`Las 7 ecuaciones reproducen los dígitos 0 a ${Math.min(M,10)-1} ✓`:'Los códigos en rojo no coinciden con la tabla; revisa los segmentos marcados con ✗.')}});
+
+/* ---------- motor de simuladores ---------- */
+function mount(e,id,head){const S=SIM[id],s={};
+ e.innerHTML=(head?`<h2>${S.t}<small>${S.d}</small></h2>`:'')+`<p class="help">${S.h}</p><div class="ctl"></div><div class="out"></div>`;
+ const c=e.querySelector('.ctl'),o=e.querySelector('.out');
+ c.innerHTML=S.in.map(i=>{const k=i[0];
+  if(i[1]=='b'){s[k]=i[2]??0;return`<button type="button" class="kk v" data-k="${k}"></button>`}
+  if(i[1]=='n'){s[k]=i[4];return`<label>${i[5]||k}<input type="number" data-k="${k}" min="${i[2]}" max="${i[3]}" value="${i[4]}" style="width:92px"></label>`}
+  if(i[1]=='t'){s[k]=i[2];return`<label class="grow">${i[3]}<input type="text" data-k="${k}" value="${i[2].replace(/"/g,'&quot;')}" spellcheck="false" autocomplete="off"></label>`}
+  if(i[1]=='a')return i[2].map(([l,x])=>`<button type="button" class="b alt" data-a="${x}">${l}</button>`).join('');
+  s[k]=i[3];return`<label>${i[4]}<select data-k="${k}">${i[2].map(([v,l])=>`<option value="${v}"${v==i[3]?' selected':''}>${l}`).join('')}</select></label>`}).join('');
+ const dr=()=>{c.querySelectorAll('button[data-k]').forEach(b=>{const v=s[b.dataset.k];b.textContent=b.dataset.k+' = '+v;b.classList.toggle('on',!!v)});o.innerHTML=ss(S.f(s))};
+ c.onclick=ev=>{const a=ev.target.closest('[data-a]');if(a){S.act(s,a.dataset.a);c.querySelectorAll('input[type=text]').forEach(x=>x.value=s[x.dataset.k]);dr();return}const b=ev.target.closest('button[data-k]');if(b){s[b.dataset.k]^=1;dr()}};
+ c.oninput=ev=>{const t=ev.target,k=t.dataset.k;if(!k||t.tagName=='BUTTON')return;let v=t.tagName=='SELECT'||t.type=='text'?t.value:parseInt(t.value);if(t.type=='number'){if(isNaN(v))return;v=Math.max(+t.min,Math.min(+t.max,v))}s[k]=v;dr()};
+ dr()}
+let simCur='bcdx3';
+const bar=$('#simbar');bar.innerHTML=ORD.map(i=>`<button type="button" data-s="${i}">${SIM[i].n}</button>`).join('');
+const pick=id=>{simCur=id;$$('#simbar button').forEach(b=>b.classList.toggle('on',b.dataset.s==id));mount($('#simbox'),id,1)};
+bar.onclick=e=>{const b=e.target.closest('[data-s]');if(b)pick(b.dataset.s)};
+{const g2=go;go=t=>{g2(t);if(t=='t6')pick(simCur)}}
+{const r0=runAct;runAct=i=>{const a=ACTS[i];if(a&&a[0]=='sim'){from=curDay;simCur=a[1];go('t6');scrollTo(0,0)}else r0(i)}}
+Object.assign(SB,{d5:['heart','Día 5 · Diseño combinacional'],d6:['statue','Día 6 · MSI aritméticos y MUX'],d7:['dance','Día 7 · Decodificadores y comparadores'],t6:['morr','Simuladores']});
+[['w5a','bcdx3'],['w5b','alarma'],['w5c','comp2'],['w5d','fanin'],['w6a','fa'],['w6b','addsub'],['w6c','mux'],['w6d','muxsyn'],['w7a','dec'],['w7b','seg7'],['w7c','prio'],['w7d','cmp85'],['w7e','seg7eq']].forEach(([w,id])=>W[w]=e=>mount(e,id,1));
+
+/* ---------- contenido de los días ---------- */
+const sm=(id,t)=>[t||'Abrir en Simuladores',['sim',id]];
+DAYS.push(
+{d:5,date:'Martes 8 de diciembre',title:'Diseño con lógica combinacional y síntesis circuital',obj:'Diseñar circuitos combinacionales completos desde una especificación textual y optimizarlos en dos niveles.',
+ topics:[
+ {t:'Los cinco pasos del diseño',p:'Un circuito combinacional no tiene memoria ni realimentación: la salida en el instante t depende solo de las entradas actuales. Un diseño óptimo minimiza compuertas, literales, niveles y fan-in.',
+  tbl:[['Paso','Qué se hace'],['1. Especificación','Leer el enunciado e identificar entradas, salidas y estados imposibles'],['2. Variables E/S','Asignar letras (A, B, C, D y F₁, F₂…) y definir activo alto o bajo'],['3. Tabla de verdad','Enumerar las 2ⁿ filas con 1, 0 o X'],['4. Simplificación','Un Mapa de Karnaugh por cada salida (SOP o POS mínimo)'],['5. Esquemático','Dibujar AND-OR o NAND-NAND y verificar punto por punto']]},
+ {t:'Análisis contra síntesis',p:'Ejemplo de análisis: T₁ = (AB)′, T₂ = (T₁A)′, T₃ = (T₁B)′, F = (T₂T₃)′. Al aplicar De Morgan se descubre que F = A ⊕ B.',
+  tbl:[['','Análisis (circuito → función)','Síntesis (especificación → circuito)'],['Punto de partida','Esquemático','Enunciado textual'],['Herramienta','Nombrar nodos T₁, T₂… y sustituir','Mapa K o Quine-McCluskey'],['Resultado','Ecuación y tabla de verdad','Circuito mínimo (NAND-NAND, NOR-NOR)']],
+  acts:[['Comprobar F = A ⊕ B en el laboratorio',['l',"(((AB)'A)'((AB)'B)')'","A⊕B"]]]},
+ {t:'Convertidor BCD a Exceso-3',p:'Las 4 salidas aprovechan 6 estados Don′t Care (1010 a 1111): z = D′ · y = (C⊕D)′ · x = B′(C+D) + B(C+D)′ · w = A + B(C+D). El término común T = C + D se comparte entre x y w (diseño multisalida).',
+  tbl:[['Dígito','BCD (ABCD)','Exceso-3 (wxyz)'],['0','0000','0011'],['1','0001','0100'],['2','0010','0101'],['3','0011','0110'],['4','0100','0111'],['5','0101','1000'],['6','0110','1001'],['7','0111','1010'],['8','1000','1011'],['9','1001','1100'],['10 a 15','1010 … 1111','XXXX (Don′t Care)']],
+  acts:[sm('bcdx3'),['Simplificar w en el mapa K',['s',4,null,[5,6,7,8,9],[10,11,12,13,14,15],'t5']]]},
+ {t:'Ejemplo guiado: alarma de 4 sensores',p:'F = 1 si se activan 3 o 4 detectores m(7,11,13,14,15) o hay falla crítica del sensor D (m₁); F = X con exactamente 2 detectores d(3,5,6,9,10,12). Octeto D + cuarteto AB dan F = D + A·B.',
+  acts:[sm('alarma'),['Ver en el mapa K',['s',4,null,[1,7,11,13,14,15],[3,5,6,9,10,12],'t5']]]},
+ {t:'Dos niveles, retardo y fan-in',p:'Cada nivel suma un t_pd; la ruta crítica limita la frecuencia máxima. Fan-in: entradas máximas de una compuerta (si falta, se arma un árbol y suben los niveles). Fan-out: cuántas entradas puede alimentar una salida sin degradar los niveles.',
+  tbl:[['Topología','Forma base','Conversión','Uso'],['AND – OR','SOP','Directa desde minitérminos','Referencia, 2 niveles'],['NAND – NAND','F = ((T₁)′·(T₂)′…)′','Cambiar cada AND y la OR final por NAND','Estándar CMOS, compacto'],['OR – AND','POS','Directa desde maxitérminos','Pocos ceros'],['NOR – NOR','F = ((S₁)′+(S₂)′…)′','Cambiar cada OR y la AND final por NOR','Donde NOR es más rápida']],
+  acts:[sm('fanin')]},
+ {t:'Comparador de 2 bits',p:'(A=B) = x₁x₀ con xᵢ = (Aᵢ⊕Bᵢ)′ · (A>B) = A₁B₁′ + x₁A₀B₀′ · (A<B) = A₁′B₁ + x₁A₀′B₀ o con un NOR: [(A=B)+(A>B)]′. Es el puente hacia el 74LS85 del Día 7.',acts:[sm('comp2')]},
+ {t:'Trampas frecuentes en examen',p:'Cuatro errores que cuestan puntos:',pts:['Invertir MSB y LSB al armar la tabla: cambia toda la numeración de minitérminos.','Olvidar el fan-in: dibujar una NAND de 5 entradas cuando solo hay de 2.','Tratar los Don′t Care como unos obligatorios: una X en un lazo extra desperdicia compuertas.','No verificar el circuito final: prueba al menos 0000, un caso borde y 1111 tras pasar a NAND-NAND.']},
+ {t:'Conexión con IA',p:'Aplicaciones reales del diseño combinacional:',pts:['Redes neuronales nativas en LUT (FPGA): tablas de verdad entrenables como circuitos combinacionales.','Agentes LLM que generan módulos RTL combinacionales desde texto (AIChipBench).','Árboles compresores Wallace / Dadda en multiplicadores de IA.','Unidades ReLU combinacionales y detección de dispersión en CNNs.','Decodificadores de opcodes tensoriales en NPUs de borde.']}],
+ ex:[{t:'Tarea #5 · Parte A: 5 ejercicios complejos',it:[
+  ['1','Convertidor Gray (4 bits) a BCD con salida de error E (códigos Gray de 10 a 15): minimizar las 5 salidas y armar E solo con NAND de 2 entradas.',['s',4,null,[8,9,10,11,14,15],[],'t1'],'E = G₃(G₂′ + G₁). El simplificador carga los códigos Gray inválidos.'],
+  ['2','Caldera con sensores P, T, F, M: válvula V = 1 si M = 0 y hay al menos 2 fallas, o si P = 1 y T = 1; P = 1, F = 1, T = 0 es imposible (X). Tabla, mapa K (SOP y POS) y la implementación más barata.',['g','t1'],'Define el orden (P = MSB … M = LSB), arma la tabla y compara SOP contra POS en el simplificador.'],
+  ['3','Análisis inverso: T₁ = (AB)′, T₂ = (B+C)′, T₃ = T₁⊕T₂, F = (T₃·A′)′. Tabla, mapa K, forma NOR-NOR y retardo con t_pd(NOT) = 2 ns y t_pd(NOR) = 4 ns.',['l',"(((AB)'⊕(B+C)')A')'","A+B'C'"],'F = A + B′C′. Si A = 1, F = 1; si A = 0, F = (B+C)′.'],
+  ['4','Comparador con diferencia absoluta D₁D₀ = |A − B| de 2 bits y la salida (A>B), reutilizando XOR/XNOR.',['sim','comp2'],'D₀ = A₀ ⊕ B₀; reutiliza x₁ y x₀ del comparador.'],
+  ['5','Unidad ReLU de 4 bits en C2 con bandera de dispersión Z = 1 cuando Y = 0000.',['g','t1'],'Y₃ = 0, Yᵢ = X₃′·Xᵢ (i = 0, 1, 2) y Z = X₃ + X₂′X₁′X₀′.']]}],
+ vid:[['Diseño: tabla de verdad, Karnaugh y simulación en protoboard','OJvMU6MrF1g'],['Controlador combinacional para puerta de elevador','rK4LSwSOLuk'],['Convertidor de código Exceso-3 y BCD (CAF Electrónica)','2iSmmFWueLo'],['Comparador lógico de dos números de dos bits','xhSXvyDW4hE'],['Circuitos construidos solo con NAND de 2 entradas','51aD16FTEE0'],['Cómo obtener la tabla de verdad desde un circuito','5YIiPR81Y7g']],
+ w:['w5a','w5b','w5c','w5d']},
+{d:6,date:'Miércoles 9 de diciembre',title:'Bloques MSI aritméticos y de selección',obj:'Sumar, restar y seleccionar datos con bloques MSI: HA, FA, sumador-restador, CLA, MUX y DEMUX.',
+ topics:[
+ {t:'Medio sumador (HA)',p:'Suma dos bits aislados con una XOR y una AND, como la columna de unidades en papel. Solo sirve en el LSB porque no recibe acarreo. S = A⊕B y C = A·B.',
+  tbl:[['A','B','C','S'],['0','0','0','0'],['0','1','0','1'],['1','0','0','1'],['1','1','1','0']],acts:[sm('fa')]},
+ {t:'Sumador completo (FA)',p:'Dos HA y una OR suman A, B y Cin. S = A⊕B⊕Cin es paridad impar y Cout = AB + ACin + BCin es mayoría. El término A⊕B se reutiliza para S y para C₂ = Cin(A⊕B).',
+  acts:[sm('fa'),['Ver Cout (mayoría) simplificado',['s',3,"AB+AC+BC",null,null,'t1']]]},
+ {t:'Sumador-restador paralelo de 4 bits',p:'Una XOR con la entrada M es un inversor programable: M = 0 deja pasar B y M = 1 lo invierte y mete C₀ = 1, así A − B = A + B′ + 1. Overflow con signo: V = C₄ ⊕ C₃. Ejemplo: 0101 − 0010 → 0101 + 1101 + 1 = [1]0011 (+3), con C₄ = 1 y C₃ = 1, V = 0.',acts:[sm('addsub')]},
+ {t:'Acarreo anticipado (CLA)',p:'En cascada, el acarreo viaja como un dominó: O(n). El CLA lo calcula en paralelo con G = A·B (genera) y P = A⊕B (propaga): C_{i+1} = G_i + P_i·C_i.',
+  pts:['C₁ = G₀ + P₀C₀ y C₂ = G₁ + P₁G₀ + P₁P₀C₀: solo 2 niveles AND-OR.','Cascada de 4 bits: 8 niveles en serie; CLA: 2 niveles.','Un sumador en cascada de 64 bits con 4 ns por etapa tarda 256 ns en el acarreo.','El 74LS182 es el generador de acarreo anticipado comercial.'],acts:[sm('addsub')]},
+ {t:'Multiplexores (MUX)',p:'Un MUX 2ⁿ:1 es un selector digital: n líneas de selección y 2ⁿ entradas de datos, una sola salida. Por dentro: decodificador + ANDs + OR. Integrados: 74LS157 (2:1 cuádruple), 74LS153 (4:1 doble), 74LS151 (8:1).',
+  tbl:[['E','S1','S0','Y'],['0','X','X','0'],['1','0','0','I₀'],['1','0','1','I₁'],['1','1','0','I₂'],['1','1','1','I₃']],acts:[sm('mux')]},
+ {t:'Expansión de MUX en árbol',p:'MUX 8:1 = dos MUX 4:1 (bits bajos S₁S₀) y un MUX 2:1 final (bit alto S₂). Para un MUX 16:1 se necesitan 4 MUX 4:1 en el nivel 1 y 1 en el nivel 2: 5 MUX 4:1 en total.',
+  pts:['Los bits bajos eligen dentro de cada grupo; el bit alto elige el grupo ganador.','Alternativa: S₂′ y S₂ a los Enable de cada 4:1 y una OR para unir las salidas.']},
+ {t:'Síntesis con un MUX 4:1 (sin compuertas)',p:'F(A,B,C) = Σm(1,2,6,7) con S₁ = A y S₀ = B da I₀ = C, I₁ = C′, I₂ = 0, I₃ = 1. Regla general: n − 1 variables a los selectores y la restante se evalúa por pares como 0, 1, C o C′.',
+  acts:[sm('muxsyn')]},
+ {t:'Demultiplexor (DEMUX)',p:'Hace lo inverso al MUX: una entrada se distribuye a una de 2ⁿ salidas. Un decodificador con Enable funciona como DEMUX si D_in entra por E.',
+  tbl:[['','MUX','DEMUX'],['Flujo','Muchas entradas → 1 salida','1 entrada → muchas salidas'],['Papel','Selector de datos','Distribuidor de datos'],['Uso','Síntesis de funciones','Habilitar memorias y periféricos']],acts:[sm('mux')]},
+ {t:'Slice de ALU de 1 bit',p:'Un FA conectado a un MUX 4:1 forma el corazón de la CPU: S₁S₀ = 00 suma, 01 resta (A + B′ + 1), 10 AND, 11 XOR. Ejemplo A = 0110 y B = 0011: suma = 1001 (overflow en C2, V = 1); resta = 0011 (V = 0); AND = 0010; XOR = 0101.',
+  tbl:[['S1S0','Canal','Operación'],['00','I₀ = sumador (M=0)','A + B'],['01','I₁ = sumador (M=1)','A − B'],['10','I₂ = Aᵢ·Bᵢ','AND'],['11','I₃ = Aᵢ⊕Bᵢ','XOR']]},
+ {t:'Trampas y conexión con IA',p:'Errores de examen y usos reales:',pts:['Olvidar C₀ = 1 en la resta: queda errada por 1 unidad.','Confundir Carry con Overflow: usa V = C₄ ⊕ C₃.','Invertir S₁ y S₀ en el MUX: permuta I₁ e I₂.','No agregues compuertas fuera del MUX: usa 0, 1, C o C′.','IA: unidades MAC en TPU (Carry-Save, Wallace), arreglos INT4/INT8 con MUX, sparsity skipping y restadores en Softmax/LayerNorm.']}],
+ ex:[{t:'Tarea #6 · Parte A: 5 ejercicios complejos',it:[
+  ['1','Sumador-restador de 4 bits con bandera Z (S = 0000): evalúa A = 1010 (−6) y B = 0101 (+5) con M = 1.',['sim','addsub'],'B′ = 1010, C₀ = 1: 1010 + 1010 + 1 = [1]0101 → S = 0101, C₄ = 1, V = 1 (overflow), Z = 0.'],
+  ['2','Retardo ripple contra CLA de 16 bits con t_pd = 2 ns: deduce G, P y C₂.',['sim','addsub'],'Ripple ≈ 66 ns frente a CLA jerárquico ≈ 12 a 16 ns.'],
+  ['3','Implementa F(A,B,C,D) = ΠM(0,2,5,7,10,12,14) con un MUX 8:1 (S₂ = A, S₁ = B, S₀ = C).',['s',4,null,[1,3,4,6,8,9,11,13,15],[],'t1'],'F = Σm(1,3,4,6,8,9,11,13,15): I₀ = D, I₁ = D, I₂ = D′, I₃ = D′, I₄ = 1, I₅ = D, I₆ = D, I₇ = D.'],
+  ['4','(a) MUX 16:1 solo con MUX 4:1. (b) S y Cout de un FA con un DEMUX 1:8 y compuertas OR.',['sim','mux'],'(a) 5 MUX 4:1. (b) S = m₁+m₂+m₄+m₇ y Cout = m₃+m₅+m₆+m₇.'],
+  ['5','Bloque reconfigurable INT4/INT8 con dos sumadores de 4 bits y un MUX 2:1 controlado por M.',['sim','addsub'],'El MUX 2:1 elige el Cin del bloque alto: 0 si M = 0 (dos sumas INT4) o C₄ del bloque bajo si M = 1 (una suma INT8).']]}],
+ vid:[['Sumadores de 2 y 4 bits (Electrónica FP)','PFnM7DZ3POM'],['Sumadores binarios 2, 3 y 4 bits con compuertas','LtYwp_DCsOc'],['Sumador y restador de 4 bits 74283','borSVV9Ww4Y'],['Circuito sumador-restador de 2 números de 4 bits','tOLSZj40wdw'],['Multiplexor 4:1: funcionamiento y expansión (URJC)','oLKFXejJ4PI'],['Sumador completo con 2 multiplexores 8x1','hGELYT3_quc']],
+ w:['w6a','w6b','w6c','w6d']},
+{d:7,date:'Jueves 10 de diciembre',title:'Decodificadores, codificadores y comparadores MSI',obj:'Interconectar decodificadores, codificadores de prioridad y comparadores en cascada para cerrar la Unidad 1.',
+ topics:[
+ {t:'Decodificadores binarios n : 2ⁿ',p:'Un decodificador genera los 2ⁿ minitérminos con salidas mutuamente excluyentes. Con salidas activas en bajo (74LS138) una función SOP se arma con una NAND; con salidas activas en alto, con una OR. Dos 74LS138 forman un 4:16 usando A₃ en los Enable.',
+  tbl:[['A B Cin','Salida activa','S','Cout'],['0 0 0','Y₀','0','0'],['0 0 1','Y₁','1','0'],['0 1 0','Y₂','1','0'],['0 1 1','Y₃','0','1'],['1 0 0','Y₄','1','0'],['1 0 1','Y₅','0','1'],['1 1 0','Y₆','0','1'],['1 1 1','Y₇','1','1']],acts:[sm('dec')]},
+ {t:'BCD a 7 segmentos',p:'74LS47 (ánodo común, salidas activas en bajo) y 74LS48 (cátodo común, activas en alto). Los estados 10 a 15 son Don′t Care. Pines de control: LT (prueba de lámparas), BI/RBO (apagado) y RBI (suprime ceros a la izquierda).',
+  tbl:[['Díg.','DCBA','a b c d e f g'],['0','0000','1 1 1 1 1 1 0'],['1','0001','0 1 1 0 0 0 0'],['2','0010','1 1 0 1 1 0 1'],['3','0011','1 1 1 1 0 0 1'],['4','0100','0 1 1 0 0 1 1'],['5','0101','1 0 1 1 0 1 1'],['6','0110','1 0 1 1 1 1 1'],['7','0111','1 1 1 0 0 0 0'],['8','1000','1 1 1 1 1 1 1'],['9','1001','1 1 1 1 0 1 1']],acts:[sm('seg7'),sm('seg7eq','Escribir mis propias ecuaciones'),['Segmento e en el mapa K',['s',4,null,[0,2,6,8],[10,11,12,13,14,15],'t5']]]},
+ {t:'Codificadores con prioridad',p:'Resuelven activaciones simultáneas: Y₁ = I₃ + I₂ · Y₀ = I₃ + I₂′I₁ · V = I₃ + I₂ + I₁ + I₀. Sin V no se distingue I₀ = 1 del reposo 0000. El 74LS148 (8 a 3, activo en bajo, con EI, EO y GS) se encadena para un 16 a 4 de interrupciones.',
+  tbl:[['I3','I2','I1','I0','Y1','Y0','V'],['0','0','0','0','X','X','0'],['0','0','0','1','0','0','1'],['0','0','1','X','0','1','1'],['0','1','X','X','1','0','1'],['1','X','X','X','1','1','1']],acts:[sm('prio')]},
+ {t:'Comparadores y cascada 74LS85',p:'(A=B) = x₃x₂x₁x₀ · (A>B) = A₃B₃′ + x₃A₂B₂′ + x₃x₂A₁B₁′ + x₃x₂x₁A₀B₀′. Para 8 bits: nibble bajo con (=)in = 1, (>)in = 0, (<)in = 0 y sus salidas entran a la cascada del nibble alto, nunca al revés.',acts:[sm('cmp85')]},
+ {t:'Ejemplo integrado: monitoreo de 4 zonas',p:'Cuatro 74LS85 comparan cada sensor contra T_max = 1001₂ (9) y generan las alarmas I₃…I₀; un codificador de prioridad elige la zona crítica; un 74LS47 la muestra en el display y V′ va al pin BI para apagarlo si no hay alarma. Si fallan Z₃ y Z₁, prevalece Z₃ (11₂, V = 1).',acts:[sm('prio','Probar el arbitraje')]},
+ {t:'Repaso del Parcial 1 (Días 1 a 7)',p:'El examen es el viernes 11 de diciembre (15 pts) y cubre toda la Unidad 1.',
+  tbl:[['Día','Tema','Punto crítico'],['1','Bases numéricas','No truncar ceros al agrupar 3 o 4 bits'],['2','Códigos y complementos','Carry contra overflow (Cₙ⊕Cₙ₋₁)'],['3','Lógica y Boole','NAND y NOR no son asociativas'],['4','Karnaugh','Cubrir todos los 1 con los mínimos lazos'],['5','Diseño combinacional','Compartir términos entre salidas'],['6','MSI aritméticos y MUX','M = 1 invierte B y fija C₀ = 1'],['7','Decodificadores y comparadores','Cascada del 74LS85: bajo → alto']]},
+ {t:'Trampas y conexión con IA',p:'Errores de examen y usos reales:',pts:['Confundir ánodo común con cátodo común invierte los segmentos encendidos.','Conectar al revés la cascada del 74LS85.','Omitir el bit V en el codificador de prioridad.','Usar OR con salidas activas en bajo: se necesita NAND.','IA: codificadores de prioridad en CAM, decodificadores de SRAM, ArgMax con comparadores en FPGA, árbitros AER neuromórficos y podado dinámico por umbral.']}],
+ ex:[{t:'Tarea #7 · Parte A: 5 ejercicios complejos',it:[
+  ['1','Decodificador 4:16 con dos 74LS138 (activos en bajo) y NOT en A₃; implementa F₁ = Σm(2,5,9,14) y F₂ = ΠM(0,1,3,7,15) con NAND/AND.',['sim','dec'],'A₃ = 0 habilita el bajo (m₀…m₇) y A₃ = 1 el alto. F₁ = NAND(Y₂,Y₅,Y₉,Y₁₄) y F₂ = AND(Y₀,Y₁,Y₃,Y₇,Y₁₅), con salidas activas en bajo.'],
+  ['2','Ecuaciones mínimas de los segmentos b, e y g (cátodo común) con los Don′t Care 10 a 15; cascada de 3 integrados para mostrar « 45».',['sim','seg7'],'b = B′ + C′D′ + CD · e = B′D′ + CD′ · g = A + B′C + BC′ + CD′. RBI de centenas a GND y su RBO al RBI de decenas.'],
+  ['3','Codificador de prioridad de 4 entradas con máscara M: si M = 1 se bloquea I₃.',['sim','prio'],'Y₁ = I₃M′ + I₂ · Y₀ = I₃M′ + I₂′I₁ · V = I₃M′ + I₂ + I₁ + I₀.'],
+  ['4','Detector de rango 40 ≤ X ≤ 120 (8 bits) con 74LS85 en cascada.',['sim','cmp85'],'Un bloque verifica X ≥ 40 y otro X ≤ 120; R = Cond_A · Cond_B.'],
+  ['5','ArgMax de 4 clases (puntajes de 4 bits) con 74LS85 y MUX 2:1 en solo 2 niveles.',['sim','cmp85'],'Nivel 1: dos comparadores (S₀ vs S₁ y S₂ vs S₃) y dos MUX pasan el mayor. Nivel 2: otro comparador elige el índice ganador de 2 bits.']]}],
+ vid:[['Decodificador 3:8 con decodificadores 2:4 (URJC)','IyYyuDfyXWs'],['Decodificador BCD a 7 segmentos paso a paso','ztiTCuuh2dA'],['Decodificadores BCD a 7 segmentos en FPGA y TTL','8L8w2GNS3Kc'],['Codificador con prioridad: tabla de verdad y diseño','nxzSq4aV6KM'],['El comparador de números 74LS85 paso a paso','JM08WqttIpE'],['Comparador 7485 de 4 bits: conexión en cascada','mUj7w_nTYCo']],
+ w:['w7a','w7b','w7c','w7d','w7e']});
+
+/* botón «Siguiente» desde el Día 4 hasta el 6 */
+{const s0=showDay;showDay=d=>{s0(d);if(d>=4&&d<7){const l=$('#dday>.card:last-child .ctl');if(l&&!l.querySelector(`[data-nd="${d+1}"]`))l.insertAdjacentHTML('beforeend',`<button class="b" data-nd="${d+1}">Siguiente: Día ${d+1}</button>`)}}}
+})();
 </script>
 </body>
 </html>
